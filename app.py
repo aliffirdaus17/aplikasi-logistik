@@ -23,11 +23,14 @@ app.secret_key = os.getenv("SECRET_KEY", "logistik-barang")
 
 # ================= KONEKSI DATABASE =================
 def get_db_connection_azka():
+    # Variabel MYSQL* disuntik otomatis oleh Railway saat layanan MySQL
+    # dihubungkan ke service ini (load_dotenv tidak menimpanya).
     return mysql.connector.connect(
-        host=os.getenv("DB_HOST"),
-        user=os.getenv("DB_USER"),
-        password=os.getenv("DB_PASSWORD"),
-        database=os.getenv("DB_NAME")
+        host=os.getenv("MYSQLHOST", "localhost"),
+        port=int(os.getenv("MYSQLPORT", "3306")),
+        user=os.getenv("MYSQLUSER", "root"),
+        password=os.getenv("MYSQLPASSWORD", ""),
+        database=os.getenv("MYSQLDATABASE", "db_logistik_barang_azkaaa")
     )
 @app.after_request
 def disable_cache(response):

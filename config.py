@@ -8,20 +8,22 @@ class Config:
     # Secret key untuk session Flask
     SECRET_KEY = os.environ.get("SECRET_KEY", "logistik-barang")
 
-    # Konfigurasi Database MySQL
-    DB_HOST = os.environ.get("DB_HOST", "localhost")
-    DB_USER = os.environ.get("DB_USER", "root")
-    DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
-    DB_NAME = os.environ.get("DB_NAME", "db_logistik_barang_azkaaa")
+    # Konfigurasi Database MySQL (variabel bawaan Railway)
+    MYSQL_HOST = os.environ.get("MYSQLHOST", "localhost")
+    MYSQL_PORT = int(os.environ.get("MYSQLPORT", "3306"))
+    MYSQL_USER = os.environ.get("MYSQLUSER", "root")
+    MYSQL_PASSWORD = os.environ.get("MYSQLPASSWORD", "")
+    MYSQL_DATABASE = os.environ.get("MYSQLDATABASE", "db_logistik_barang_azkaaa")
 
     @staticmethod
     def get_db_config():
         """Mengembalikan konfigurasi database dalam bentuk dict untuk mysql.connector"""
         return {
-            "host": Config.DB_HOST,
-            "user": Config.DB_USER,
-            "password": Config.DB_PASSWORD,
-            "database": Config.DB_NAME
+            "host": Config.MYSQL_HOST,
+            "port": Config.MYSQL_PORT,
+            "user": Config.MYSQL_USER,
+            "password": Config.MYSQL_PASSWORD,
+            "database": Config.MYSQL_DATABASE
         }
 
     # Konfigurasi keamanan session
